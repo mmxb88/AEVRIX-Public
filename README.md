@@ -1,121 +1,102 @@
 <div align="center">
 
-<img src="assets/aevrix-header.svg" alt="AEVRIX — Bounded program execution for AI agents" width="100%">
+# AEVRIX
 
-<p>
-  <a href="https://www.npmjs.com/package/aeverix-mcp"><img src="https://img.shields.io/npm/v/aeverix-mcp?style=flat-square&amp;label=npm&amp;color=526b7c" alt="npm package version"></a>
-  <a href="https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp"><img src="https://verifymcp.io/badge/mmxb88-aeverix/aeverix-mcp.svg" alt="Independent VerifyMCP trust score"></a>
-  <img src="https://img.shields.io/badge/transport-stdio-526b7c?style=flat-square" alt="Local stdio transport">
-  <img src="https://img.shields.io/badge/cloud-in%20development-526b7c?style=flat-square" alt="Cloud in development">
-</p>
+### Intelligence needs an execution layer.
 
-**A research-engineering project for bounded computation in agentic systems.**
+**Bounded computation. Explicit permissions. Typed results.**
 
-[Overview](#overview) · [Architecture](#architecture) · [Tools](#mcp-tools) · [Quick start](#quick-start) · [Research direction](#research-direction) · [Trust](#trust-and-transparency)
+[Get started](#get-started) · [Architecture](#architecture) · [Professional](#professional) · [Security](SECURITY.md)
+
+[Website](https://aevrix-vq0b.onrender.com) · [npm](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) · [VerifyMCP](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp)
+
+<img src="assets/execution-layer.svg" width="100%" alt="AEVRIX execution layer: agent request, bounded runtime with host permissions, typed result">
 
 </div>
 
-## Overview
+## The product
 
-AI agents can benefit from a dedicated execution interface for small, explicit programs rather than relying on free-form reasoning for every computational task. **AEVRIX** explores that interface through the Model Context Protocol (MCP).
+AEVRIX is an execution runtime for AI agents. Through the Model Context Protocol, an agent can delegate explicit computations to a dedicated language runtime, inspect permissions before execution and obtain machine-readable results.
 
-The published local server exposes three operations: static inspection, bounded execution and batch processing. It is designed around explicit inputs and constraints. Bounded execution does not by itself establish operating-system isolation, determinism across environments, or a security certification.
+Rather than leaving computational work entirely to model inference, AEVRIX provides a defined interface for supported programs, checked arithmetic, bounded workloads and structured outputs.
 
-| Interface | Role |
-| :--- | :--- |
-| **Static inspection** | Examine a program and its permission requirements without executing it. |
-| **Bounded execution** | Execute a supported program through a constrained runtime. |
-| **Batch processing** | Submit multiple supported programs through a single tool call. |
+| **Inspect** | **Execute** | **Orchestrate** |
+| :--- | :--- | :--- |
+| `aevrix_check` | `aevrix_run` | `aevrix_batch` |
+| Inspect source and required permissions without running the program. | Execute a supported program within logical limits. | Submit multiple programs and consume ordered, per-item results. |
 
 ## Architecture
 
-<p align="center"><img src="assets/architecture.svg" alt="Published local MCP path and proposed remote cloud architecture; cloud is not released." width="100%"></p>
+| Layer | Capability |
+| :--- | :--- |
+| Agent interface | Local MCP stdio; JSON-RPC tool discovery and invocation. |
+| Execution policy | Host-controlled output permission; logical instruction budgets and cooperative deadlines. |
+| Runtime | Reference interpreter, bytecode VM and optional syntax-based engine selection. |
+| Results | Text or typed structured output, including exact int64 decimal strings, lists and booleans. |
 
-### Request routing
+Logical execution limits are not a complete operating-system sandbox. The public package is local; Cloud MCP and official assistant catalog access are separate development tracks.
 
-<p align="center"><img src="assets/tool-routing.gif" alt="Animated conceptual routing from an MCP request to one of three independent tools: check, run or batch, then a result." width="100%"></p>
+## Get started
 
-<sub>Conceptual animation, not captured runtime telemetry. Each call selects one tool independently; static inspection is not depicted as a mandatory precondition for every execution.</sub>
+**MCP Core 0.0.29** · MIT distribution · Local stdio
 
-## MCP tools
+Install in your project with a supported Node.js LTS release:
 
-| Tool | Input intent | Expected role |
-| :--- | :--- | :--- |
-| `aevrix_check` | Source to inspect | Report static analysis or diagnostics. |
-| `aevrix_run` | Source to execute | Return a bounded program result or an error. |
-| `aevrix_batch` | Collection of programs | Return batch results and applicable errors. |
+```sh
+npm install --ignore-scripts --save-exact aeverix-mcp@0.0.29
+```
 
-The authoritative tool schemas are those returned by `tools/list` on the installed release. Tool descriptions, argument coverage and executable examples are being improved in the private qualification track.
-
-## Quick start
-
-**Prerequisites:** a compatible local stdio MCP client and the Node.js version required by the selected npm package. Inspect the package, its license and release metadata before installation.
-
-Example configuration for a client using the conventional `mcpServers` format, pinned to the publicly listed release:
+Connect a compatible local MCP client. For clients using the conventional configuration:
 
 ```json
 {
   "mcpServers": {
     "aevrix": {
-      "command": "npx",
-      "args": ["-y", "aeverix-mcp@0.0.29"]
+      "command": "node",
+      "args": ["/absolute/path/node_modules/aeverix-mcp/launcher.cjs"]
     }
   }
 }
 ```
 
-1. Confirm the release is available and appropriate for your environment.
-2. Add the configuration to your client's local MCP settings.
-3. Inspect the advertised tools and schemas before calling them.
+Replace the path with your actual installation location. For VS Code, use the `servers` configuration with `type: "stdio"`. Inspect the package and its advertised tool schemas before use.
 
-The configuration starts a local program; review its trust and execution permissions first. Client-specific setup varies. This is **not** a remote ChatGPT, Claude or Gemini catalog installation.
+### Execute an explicit program
 
-## Research direction
+Invoke `aevrix_run` with:
 
-AEVRIX is being developed around four engineering questions:
+```json
+{"code":"emit 6 * 7;","engine":"auto","format":"structured"}
+```
 
-| Area | Design objective |
+The expected typed value is int64 `42`. The trusted host must explicitly enable `--allow-emit` on the launcher for output; an agent cannot grant itself this permission. Static checking remains available without the grant.
+
+The published package contains Linux x64, Windows x64 and macOS ARM64 binaries; native runtime evidence is documented for Linux x64, with the other targets cross-built. Pin the package version rather than assuming the npm default tag.
+
+## Professional
+
+**Capacity Advisor** is the separate commercial product track for infrastructure decisions. It evaluates measured throughput, latency and resource usage against configurable workload constraints.
+
+Commercial availability will be announced separately. [Contact about Professional](https://github.com/mmxb88/AEVRIX-Public/issues/new) without sharing confidential workload data in public issues.
+
+## Distribution and trust
+
+| Resource | Access |
 | :--- | :--- |
-| Execution semantics | Explicit behavior for supported source programs and diagnostics. |
-| Resource governance | Enforce measurable computation, output and workload boundaries. |
-| Agent interfaces | Improve schema clarity, discoverability and interoperability. |
-| Verification | Bind release claims to reproducible tests, artifact integrity and independent evidence. |
+| Public MCP core | [npm package](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) |
+| MCP identity | [io.github.mmxb88/aeverix](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) |
+| Independent assessment | [VerifyMCP](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp) |
+| Security reporting | [SECURITY.md](SECURITY.md) |
+| Attribution and licensing | [COPYRIGHT.md](COPYRIGHT.md) |
 
-The project distinguishes design objectives from demonstrated results. No peer-reviewed publication, formal proof, performance superiority or independent security certification is claimed here.
-
-## Release and development status
-
-| Track | Status |
-| :--- | :--- |
-| Local npm distribution | Publicly listed; see the registry and independent report. |
-| Remote MCP / HTTPS | Private development; not publicly released. |
-| OAuth and account separation | Private candidate modules; live identity-provider qualification pending. |
-| Build provenance | Qualification and distribution strategy in development. |
-| Official assistant catalogs | Target distribution channels; admission not claimed. |
-
-Cloud availability, engine qualifications and catalog acceptance will be announced only after relevant gates have passed. The public repository is not a downloadable copy of the proprietary engine.
-
-## Trust and transparency
-
-- **Independent assessment:** [VerifyMCP — current published-package report](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp). The linked score is external and may change; it is not a security endorsement.
-- **Security reporting:** [SECURITY.md](SECURITY.md).
-- **Distribution identity:** [DIRECTORY-SUBMISSION.md](DIRECTORY-SUBMISSION.md).
-- **Copyright and licensing:** [COPYRIGHT.md](COPYRIGHT.md).
-
-The public package and future commercial components may have different licensing terms. Previously granted licenses remain applicable to the material covered by them. No license to private source code is granted by this documentation repository.
-
-## Project information
-
-| | |
-| :--- | :--- |
-| Project | AEVRIX |
-| Publisher | [mmxb88](https://github.com/mmxb88) |
-| MCP identity | `io.github.mmxb88/aeverix` |
-| Public package | [aeverix-mcp](https://www.npmjs.com/package/aeverix-mcp) |
-| Maintainer | Maher Daoud Brikci |
+AEVRIX follows an Open Core distribution strategy. The public documentation repository is not the proprietary engine source. Previously distributed packages retain their applicable license terms. No security certification or universal performance claim is implied.
 
 ---
 
 <div align="center">
-<sub>AEVRIX · Research engineering for agent infrastructure<br>Copyright © 2026 Maher Daoud Brikci.</sub>
+
+**AEVRIX** · Execution infrastructure for agentic systems
+
+Copyright © 2026 Maher Daoud Brikci.
+
 </div>
