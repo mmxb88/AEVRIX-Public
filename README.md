@@ -77,7 +77,7 @@ The published package contains Linux x64, Windows x64 and macOS ARM64 binaries; 
 
 **Capacity Advisor** is the separate commercial product track for infrastructure decisions. It evaluates measured throughput, latency and resource usage against configurable workload constraints.
 
-Commercial availability will be announced separately. [Contact about Professional](https://github.com/mmxb88/AEVRIX-Public/issues/new) without sharing confidential workload data in public issues.
+[Explore AEVRIX Professional](https://aevrix-billing.onrender.com/) · Listed plan: US$19/month. See the storefront for current availability, eligibility, subscription terms and final price before purchase.
 
 ## Distribution and trust
 
