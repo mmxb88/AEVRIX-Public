@@ -2,100 +2,82 @@
 
 # AEVRIX
 
-### Intelligence needs an execution layer.
+### AI reasons. AEVRIX computes.
 
-**Bounded computation. Explicit permissions. Typed results.**
+**A programming language and resource-aware execution platform designed for AI agents.**
 
-[Get started](#get-started) · [Architecture](#architecture) · [Professional](#professional) · [Security](SECURITY.md)
+<img src="assets/language-platform.svg" width="100%" alt="AEVRIX connects AI intent to a dedicated language and execution engine under host resource policy.">
 
-[Website](https://aevrix-vq0b.onrender.com) · [npm](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) · [VerifyMCP](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp)
-
-<img src="assets/execution-layer.svg" width="100%" alt="AEVRIX execution layer: agent request, bounded runtime with host permissions, typed result">
+[Website](https://aevrix-vq0b.onrender.com) · [MCP Core](https://www.npmjs.com/package/aeverix-mcp) · [Developer documentation](GETTING-STARTED.md) · [Professional](https://aevrix-billing.onrender.com/)
 
 </div>
 
-## The product
+## Why AEVRIX exists
 
-AEVRIX is an execution runtime for AI agents. Through the Model Context Protocol, an agent can delegate explicit computations to a dedicated language runtime, inspect permissions before execution and obtain machine-readable results.
+AI agents reason about intent, generate logic and orchestrate software. But an agent's reasoning is not itself a computational execution model. Exact arithmetic, enforceable constraints and structured results require explicit semantics.
 
-Rather than leaving computational work entirely to model inference, AEVRIX provides a defined interface for supported programs, checked arithmetic, bounded workloads and structured outputs.
+AEVRIX is designed to give agents their own programming substrate: a language, compiler and runtime that turn generated programs into machine-readable outcomes under host-controlled execution policy.
 
-| **Inspect** | **Execute** | **Orchestrate** |
-| :--- | :--- | :--- |
-| `aevrix_check` | `aevrix_run` | `aevrix_batch` |
-| Inspect source and required permissions without running the program. | Execute a supported program within logical limits. | Submit multiple programs and consume ordered, per-item results. |
+It is not an AI model, a prompt framework or simply an MCP wrapper.
 
-## Architecture
+## The platform
 
-| Layer | Capability |
+| Pillar | Purpose |
 | :--- | :--- |
-| Agent interface | Local MCP stdio; JSON-RPC tool discovery and invocation. |
-| Execution policy | Host-controlled output permission; logical instruction budgets and cooperative deadlines. |
-| Runtime | Reference interpreter, bytecode VM and optional syntax-based engine selection. |
-| Results | Text or typed structured output, including exact int64 decimal strings, lists and booleans. |
+| **AEVRIX Language** | Express computations through typed functions, checked arithmetic, conditions, assertions, bounded recursion and immutable integer lists. |
+| **AEVRIX Engine** | Execute supported programs through reference interpretation or reusable bytecode; optionally select the execution path from program structure. |
+| **Resource governance** | Bound logical work and output; apply cooperative deadlines and explicit host-controlled permissions. |
+| **AEVRIX MCP** | Make static inspection, execution and batch computation accessible to compatible AI clients. |
+| **Capacity Advisor** | Evaluate workload constraints against measured throughput, latency and resource usage. |
 
-Logical execution limits are not a complete operating-system sandbox. The public package is local; Cloud MCP and official assistant catalog access are separate development tracks.
+## Technology
 
-## Get started
+**Explicit semantics.** Exact signed 64-bit arithmetic and typed outcomes make computational values usable by other software without relying on an agent's narrative interpretation.
 
-**MCP Core 0.0.29** · MIT distribution · Local stdio
+**Execution architecture.** A reference interpreter and bytecode machine provide distinct execution paths. Static analysis, diagnostics and separate compilation targets support a language-centered approach.
 
-Install in your project with a supported Node.js LTS release:
+**Control by design.** Execution limits and permissions belong to the host. A program cannot elevate its own output permissions. Logical budgets are not a complete operating-system sandbox.
 
-```sh
-npm install --ignore-scripts --save-exact aeverix-mcp@0.0.29
-```
+**Portability.** Separate engineering distributions contain WebAssembly and C99 compilation for a supported subset of the language, outside the published MCP package.
 
-Connect a compatible local MCP client. For clients using the conventional configuration:
+## Applications
 
-```json
-{
-  "mcpServers": {
-    "aevrix": {
-      "command": "node",
-      "args": ["/absolute/path/node_modules/aeverix-mcp/launcher.cjs"]
-    }
-  }
-}
-```
-
-Replace the path with your actual installation location. For VS Code, use the `servers` configuration with `type: "stdio"`. Inspect the package and its advertised tool schemas before use.
-
-### Execute an explicit program
-
-Invoke `aevrix_run` with:
-
-```json
-{"code":"emit 6 * 7;","engine":"auto","format":"structured"}
-```
-
-The expected typed value is int64 `42`. The trusted host must explicitly enable `--allow-emit` on the launcher for output; an agent cannot grant itself this permission. Static checking remains available without the grant.
-
-The published package contains Linux x64, Windows x64 and macOS ARM64 binaries; native runtime evidence is documented for Linux x64, with the other targets cross-built. Pin the package version rather than assuming the npm default tag.
-
-## Professional
-
-**Capacity Advisor** is the separate commercial product track for infrastructure decisions. It evaluates measured throughput, latency and resource usage against configurable workload constraints.
-
-[Explore AEVRIX Professional](https://aevrix-billing.onrender.com/) · Listed plan: US$19/month. See the storefront for current availability, eligibility, subscription terms and final price before purchase.
-
-## Distribution and trust
-
-| Resource | Access |
+| Domain | What AEVRIX is designed to support |
 | :--- | :--- |
-| Public MCP core | [npm package](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) |
-| MCP identity | [io.github.mmxb88/aeverix](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) |
-| Independent assessment | [VerifyMCP](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp) |
-| Security reporting | [SECURITY.md](SECURITY.md) |
-| Attribution and licensing | [COPYRIGHT.md](COPYRIGHT.md) |
+| Agent decision systems | Explicit numeric constraints, rules and assertions. |
+| Software automation | Structured computation and bounded batches of independent programs. |
+| Developer infrastructure | Language-level inspection, resource-aware runtime integration and machine-readable results. |
+| Infrastructure planning | Capacity assessment based on measured workloads and defined constraints. |
 
-AEVRIX follows an Open Core distribution strategy. The public documentation repository is not the proprietary engine source. Previously distributed packages retain their applicable license terms. No security certification or universal performance claim is implied.
+## Research direction
+
+The platform is expanding beyond individual program execution into dependency-aware workflows, typed data exchange between computational stages, structured-data processing and adaptive resource governance.
+
+These are private engineering tracks, distinct from the distributed MCP Core. They describe research directions rather than available public features, performance guarantees or disclosure of proprietary implementation details.
+
+## AEVRIX Professional
+
+**Capacity Advisor — evidence-based infrastructure decisions.**
+
+Evaluate workload requirements against observed throughput, latency and resource use. Intended for teams that need to reason about capacity constraints using measured data.
+
+[Explore AEVRIX Professional](https://aevrix-billing.onrender.com/) · Listed plan: US$19/month. Consult the storefront for current availability and subscription terms.
+
+## Ecosystem
+
+- [Developer documentation](GETTING-STARTED.md) — integration with local MCP clients.
+- [Public MCP package](https://www.npmjs.com/package/aeverix-mcp) — inspect, execute and batch.
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) — published server identity.
+- [Independent assessment](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp) — external package report.
+- [Security](SECURITY.md) · [Licensing](COPYRIGHT.md).
+
+Public MCP access currently uses local stdio. Cloud connectivity and official assistant catalog admission are separate development tracks. The public documentation repository does not distribute proprietary source; previously granted package licenses remain applicable.
 
 ---
 
 <div align="center">
 
-**AEVRIX** · Execution infrastructure for agentic systems
+**AEVRIX** · Programming infrastructure for the agentic era.
 
 Copyright © 2026 Maher Daoud Brikci.
 
