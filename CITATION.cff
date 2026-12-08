@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "Please cite this public local MCP package. This citation does not refer to the proprietary engine or the Cloud service."
+title: "AEVRIX MCP Core local stdio package"
+version: "0.0.29"
+type: "software"
+url: "https://www.npmjs.com/package/aeverix-mcp/v/0.0.29"
+authors:
+  - family-names: "Daoud Brikci"
+    given-names: "Maher"
