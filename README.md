@@ -82,3 +82,12 @@ Public MCP access currently uses local stdio. Cloud connectivity and official as
 Copyright © 2026 Maher Daoud Brikci.
 
 </div>
+
+## Related products by the same author
+
+Independent products by Maher Daoud-Brikci. Each product has its own availability, licensing and qualification boundaries; no integration or shared production assurance is implied.
+
+- [QryptPath](https://mmxb88.github.io/QryptPath/) — Cryptographic inventory review and post-quantum migration planning; local evaluation pilot.
+- [CTXVYR](https://ctxvyr-engine.maherdaoudbricki.workers.dev/) — Local-first project context, evidence tracking and context optimization for AI agents; experimental local MCP package.
+- [Bastion Agent Defense](https://github.com/mmxb88/Bastion-Agent-Defense) — Experimental defensive endpoint observation and controls against automated abuse; alpha preview.
+- [AxiomFlux](https://axiomflux-demo.cladgiant2.chatgpt.site/en/) — Experimental swap-quote simulation; no wallet required for the public demo.
