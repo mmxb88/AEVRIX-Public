@@ -8,7 +8,7 @@
 
 <img src="assets/language-platform.svg" width="100%" alt="AEVRIX connects AI intent to a dedicated language and execution engine under host resource policy.">
 
-[Website](https://aevrix-vq0b.onrender.com) · [MCP Core](https://www.npmjs.com/package/aeverix-mcp) · [Developer documentation](GETTING-STARTED.md) · [Professional](https://aevrix-billing.onrender.com/)
+[Website](https://aevrix-vq0b.onrender.com) · [MCP Core](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) · [Developer documentation](GETTING-STARTED.md) · [Professional](https://aevrix-billing.onrender.com/)
 
 </div>
 
@@ -66,7 +66,7 @@ Evaluate workload requirements against observed throughput, latency and resource
 ## Ecosystem
 
 - [Developer documentation](GETTING-STARTED.md) — integration with local MCP clients.
-- [Public MCP package](https://www.npmjs.com/package/aeverix-mcp) — inspect, execute and batch.
+- [Public MCP package](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) — inspect, execute and batch.
 - [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) — published server identity.
 - [Independent assessment](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp) — external package report.
 - [Security](SECURITY.md) · [Licensing](COPYRIGHT.md).
