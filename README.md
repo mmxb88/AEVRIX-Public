@@ -8,9 +8,18 @@
 
 <img src="assets/language-platform.svg" width="100%" alt="AEVRIX connects AI intent to a dedicated language and execution engine under host resource policy.">
 
-[Website](https://aevrix-vq0b.onrender.com) · [MCP Core](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) · [Developer documentation](GETTING-STARTED.md) · [Professional](https://aevrix-billing.onrender.com/)
+[Website](https://aevrix-vq0b.onrender.com) · [Documentation review · Revue documentaire](GETTING-STARTED.md) · [Professional](https://aevrix-billing.onrender.com/)
 
 </div>
+
+> [!WARNING]
+> **Historical MCP packages: do not install or run.** Evaluation of historical `aeverix-mcp` artifacts, including releases `0.0.9` and `0.0.29` and the unpublished `0.0.30` candidate, is paused. This repository offers a documentation-only review. This notice does not claim that a compromise occurred or change any existing license.
+>
+> **Paquets MCP historiques : ne pas installer ni exécuter.** L’évaluation des artefacts historiques `aeverix-mcp`, notamment les versions `0.0.9`, `0.0.29` et le candidat non publié `0.0.30`, est suspendue. Le parcours proposé porte uniquement sur la documentation. Cet avis ne conclut pas à une compromission et ne change aucune licence existante.
+
+## Pourquoi AEVRIX ?
+
+AEVRIX est conçu pour donner aux agents IA un langage typé et un modèle d’exécution explicite. L’objectif est de pouvoir examiner un calcul, définir ses limites et transmettre un résultat structuré à une autre application. La revue disponible aujourd’hui se limite à la documentation et aux scénarios fictifs. [Commencer la revue documentaire](GETTING-STARTED.md#français--examiner-la-documentation-sans-exécuter-de-logiciel).
 
 ## Why AEVRIX exists
 
@@ -65,13 +74,12 @@ Evaluate workload requirements against observed throughput, latency and resource
 
 ## Ecosystem
 
-- [Developer documentation](GETTING-STARTED.md) — integration with local MCP clients.
-- [Public MCP package](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) — inspect, execute and batch.
-- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) — published server identity.
+- [Documentation review](GETTING-STARTED.md) — architecture, boundaries and an example to review without software.
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) — historical server identity; not a usage recommendation.
 - [Independent assessment](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp) — external package report.
 - [Security](SECURITY.md) · [Licensing](COPYRIGHT.md).
 
-Public MCP access currently uses local stdio. Cloud connectivity and official assistant catalog admission are separate development tracks. The public documentation repository does not distribute proprietary source; previously granted package licenses remain applicable.
+The historical public MCP package was designed for local stdio; use is paused. Cloud connectivity and official assistant catalog admission are separate development tracks. The public documentation repository does not distribute proprietary source; previously granted package licenses remain applicable.
 
 ---
 

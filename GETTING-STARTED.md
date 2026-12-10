@@ -1,42 +1,26 @@
-# AEVRIX MCP Core — integration guide
+# AEVRIX MCP Core — documentation review / revue documentaire
 
-Public release 0.0.29 is a local stdio MCP server. Use a supported Node.js LTS release and inspect the package and license before execution.
+> [!WARNING]
+> **Historical MCP packages: do not install or run.** Evaluation of historical `aeverix-mcp` artifacts, including releases `0.0.9` and `0.0.29` and the unpublished `0.0.30` candidate, is paused. This repository offers a documentation-only review. This notice does not claim that a compromise occurred or change any existing license.
+>
+> **Paquets MCP historiques : ne pas installer ni exécuter.** L’évaluation des artefacts historiques `aeverix-mcp`, notamment les versions `0.0.9`, `0.0.29` et le candidat non publié `0.0.30`, est suspendue. Le parcours proposé porte uniquement sur la documentation. Cet avis ne conclut pas à une compromission et ne change aucune licence existante.
 
-```sh
-npm install --ignore-scripts --save-exact aeverix-mcp@0.0.29
-```
+## English: review without executing software
 
-Connect a compatible local MCP client using the actual absolute launcher path:
+AEVRIX is designed to turn typed programs into bounded, structured computations for AI agents. MCP Core's documented surface covers inspection, execution and batch processing; this page is not an installation or product availability statement.
 
-```json
-{
-  "mcpServers": {
-    "aevrix": {
-      "command": "node",
-      "args": ["/absolute/path/node_modules/aeverix-mcp/launcher.cjs"]
-    }
-  }
-}
-```
+1. Read the [architecture and scope](README.md#the-platform).
+2. Consider a fictional workflow: a model proposes a numeric business rule, an operator reviews its inputs and limits, and software consumes a structured result. Assess what inputs, approvals and output evidence a safe workflow would need; do not try it on an AEVRIX runtime.
+3. Tell the maintainer what was clear or missing. Use the [private security reporting channel](SECURITY.md) for sensitive observations. Do not post logs, credentials, customer data or proof that requires executing historical files.
 
-VS Code uses the corresponding `servers` object and `type: "stdio"`. Check the installed server's tools/list response for authoritative schemas. Output is denied by default; a trusted host may explicitly add `--allow-emit` to launcher arguments. Static inspection does not require this grant. The agent cannot grant itself permissions.
+## Français : examiner la documentation sans exécuter de logiciel
 
-The package bundles Linux x64, Windows x64 and macOS ARM64 binaries; native runtime evidence is documented for Linux x64, with other targets cross-built. Logical limits and cooperative cancellation are not a full OS sandbox. Public MCP is local; remote access is a separate development track.
+AEVRIX est conçu pour transformer des programmes typés en calculs bornés dont les résultats sont structurés. La documentation MCP Core décrit l’inspection, l’exécution et le traitement par lots. Cette page n’est ni un guide d’installation ni une annonce de disponibilité.
 
-## Public release evidence
+1. Lire [l’architecture et le périmètre](README.md#the-platform).
+2. Examiner un scénario fictif : le modèle propose une règle numérique, un opérateur contrôle ses entrées et ses limites, puis une application utiliserait le résultat structuré. Noter les entrées, validations et preuves qui seraient nécessaires, sans utiliser un moteur AEVRIX.
+3. Signaler ce qui manque ou prête à confusion. Pour une observation sensible, suivre la [politique de sécurité](SECURITY.md) sans joindre de données réelles, d’identifiants ou de journaux privés.
 
-- This guide pins `aeverix-mcp@0.0.29`. An unversioned install can select a different release.
-- The public documentation repository is `mmxb88/AEVRIX-Public`. It is not the complete source used to build the packaged binaries, and it does not contain the proprietary engine. Use npm's integrity metadata to check the downloaded package; a matching digest is not a build-provenance attestation.
-- The [VerifyMCP report](https://verifymcp.io/servers/mmxb88-aeverix/aeverix-mcp) labels its December 7 scan as version `0.0.29`. It observed `aevrix_check`, `aevrix_run` and `aevrix_batch`. The report did not verify build provenance. For actual inputs, defaults and limits, inspect `tools/list` on your installed version; do not apply a prior release's schema blindly.
+**Existing installation / Installation existante :** pause automated use of the historical package pending an updated notice. If necessary, consult your organization's security contact. / Suspendre les usages automatisés de ce paquet historique en attendant un nouvel avis. Si nécessaire, consulter le référent sécurité de votre organisation.
 
-### Verify the exact public archive before running it
-
-Download the tarball without running package lifecycle scripts:
-
-```sh
-npm pack --ignore-scripts aeverix-mcp@0.0.29
-```
-
-Compare its SHA-256 with `8d5826af0e915e0c45b8492dcbf86fcfa3286a0f68bf38e9e8e889734ca09d8f` (7,016,841 bytes). The archive retrieved on December 8 also matched the npm registry’s SHA-512 SRI value. A digest verifies these bytes, not the source or build workflow. The registry and the tarball manifest for this version did not expose a `repository` field; npm did not advertise an attestation for this artifact. This page identifies the public documentation repository without claiming it built the binaries.
-
-[Package](https://www.npmjs.com/package/aeverix-mcp/v/0.0.29) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix/versions/0.0.29) · [Security](SECURITY.md)
+The public documentation is not the complete build source of previously published binaries. Prior registry listings and scores are retrospective, not an installation recommendation or security certification. / Ce dépôt public ne contient pas les sources complètes de compilation des binaires historiques. Les entrées des registres et les scores antérieurs sont rétrospectifs ; ils ne recommandent pas l’installation et ne constituent pas une certification.
