@@ -17,6 +17,14 @@
 >
 > **Paquets MCP historiques : ne pas installer ni exécuter.** L’évaluation des artefacts historiques `aeverix-mcp`, notamment les versions `0.0.9`, `0.0.29` et le candidat non publié `0.0.30`, est suspendue. Le parcours proposé porte uniquement sur la documentation. Cet avis ne conclut pas à une compromission et ne change aucune licence existante.
 
+## Diagnostic local gratuit / Free local diagnostic
+
+**Version exacte : [aeverix-mcp-diagnostic@0.0.1-r144.2](https://www.npmjs.com/package/aeverix-mcp-diagnostic/v/0.0.1-r144.2)** · [Registre MCP officiel / Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mmxb88%2Faeverix-mcp-diagnostic/versions/0.0.1-r144.2) · [Cinq testeurs volontaires / Five volunteer testers](https://github.com/mmxb88/AEVRIX-MCP-Diagnostic/issues/1).
+
+Un seul outil MCP en lecture seule sur des données fictives, en local (stdio, Node 24 ou plus récent). Ne contient ni le moteur AEVRIX ni Professional, et aucun serveur distant n'est disponible. Suivez le [guide d'installation et de vérification](https://github.com/mmxb88/AEVRIX-MCP-Diagnostic#readme). Les anciens paquets `aeverix-mcp` restent hors périmètre.
+
+One local read-only tool on fictional data (stdio, Node 24+). It does not include the AEVRIX engine, Professional or any hosted MCP endpoint. Pin the exact release; the unqualified `latest` is still a reservation placeholder.
+
 ## Pourquoi AEVRIX ?
 
 AEVRIX est conçu pour donner aux agents IA un langage typé et un modèle d’exécution explicite. L’objectif est de pouvoir examiner un calcul, définir ses limites et transmettre un résultat structuré à une autre application. La revue disponible aujourd’hui se limite à la documentation et aux scénarios fictifs. [Commencer la revue documentaire](GETTING-STARTED.md#français--examiner-la-documentation-sans-exécuter-de-logiciel).
